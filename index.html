@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Саша</title>
+<style>
+    body {
+        background-color: #000000;
+        color: #d4af37;
+        font-family: serif;
+        text-align: center;
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    #overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.85);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 100;
+    }
+
+    #popup-box {
+        background-color: #0d0d0d;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
+        text-align: center;
+        border: 2px solid #d4af37;
+        max-width: 300px;
+        color: #d4af37;
+        position: relative;
+        z-index: 101;
+    }
+
+    #popup-box input {
+        padding: 8px;
+        margin-top: 15px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        border: 1px solid #d4af37;
+        background-color: #1a1a1a;
+        color: #d4af37;
+        font-family: serif;
+        text-align: center;
+        position: relative;
+        z-index: 102;
+    }
+
+    #popup-box button {
+        padding: 8px 15px;
+        border-radius: 5px;
+        border: 1px solid #d4af37;
+        background-color: #0d0d0d;
+        color: #d4af37;
+        font-family: serif;
+        font-weight: bold;
+        cursor: pointer;
+        position: relative;
+        z-index: 102;
+        transition: all 0.3s ease;
+        margin-bottom: 10px;
+    }
+
+    #popup-box button:hover {
+        background-color: #1a1a1a;
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        transform: scale(1.05);
+    }
+
+    .button-row {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 5px;
+    }
+
+    #hint-button, #forgot-button {
+        font-size: 0.8rem;
+    }
+
+    #hint-display {
+        color: #d4af37;
+        font-size: 0.9rem;
+        margin-top: 10px;
+        min-height: 20px;
+        font-style: italic;
+    }
+
+    #main-content {
+        display: none;
+        background-color: #000000;
+        width: 100%;
+        height: 100%;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 5;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+        pointer-events: none;
+    }
+
+    #third-page {
+        display: none;
+        background-color: #000000;
+        width: 100%;
+        height: 100%;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 20;
+        border: 12px solid #d4af37;
+        box-sizing: border-box;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+        pointer-events: none;
+    }
+
+    #fourth-page {
+        display: none;
+        background-color: #000000;
+        width: 100%;
+        height: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 30;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+        color: #d4af37;
+        font-family: serif;
+        padding: 20px;
+        box-sizing: border-box;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+    }
+
+    #fifth-page {
+        display: none;
+        background-color: #000000;
+        width: 100%;
+        height: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 40;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+        color: #d4af37;
+        font-family: serif;
+        padding: 20px;
+        box-sizing: border-box;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+    }
+
+    #sixth-page {
+        display: none;
+        background-color: #000000;
+        width: 100%;
+        height: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 50;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+        color: #d4af37;
+        font-family: serif;
+        padding: 20px;
+        box-sizing: border-box;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+    }
+
+    #seventh-page {
+        display: none;
+        background-color: #000000;
+        width: 100%;
+        height: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 60;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+        color: #d4af37;
+        font-family: serif;
+        padding: 20px;
+        box-sizing: border-box;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+    }
+
+    .text-container {
+        max-width: 550px;
+        max-height: 70vh;
+        overflow-y: auto;
+        text-align: left;
+        line-height: 1.5;
+        font-size: 0.9rem;
+        background-color: #0d0d0d;
+        border: 2px solid #d4af37;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
+        margin-bottom: 20px;
+    }
+
+    .btn-container {
+        display: flex;
+        gap: 15px;
+    }
+
+    .nav-btn {
+        background-color: #0d0d0d;
+        color: #d4af37;
+        border: 2px solid #d4af37;
+        padding: 8px 20px;
+        font-family: serif;
+        font-weight: bold;
+        border-radius: 5px;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+    }
+
+    .nav-btn:hover {
+        background-color: #1a1a1a;
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        transform: scale(1.05);
+    }
+
+    .gold-frame {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        background: radial-gradient(circle, #1a1a1a 0%, #000000 100%);
+        border: 4px ridge #d4af37;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .gold-button-box {
+        background-color: #0d0d0d;
+        border: 2px solid #d4af37;
+        border-radius: 8px;
+        width: 220px;
+        height: 300px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #d4af37;
+        font-family: serif;
+        font-size: large;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        text-align: center;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    .gold-button-box:hover {
+        background-color: #1a1a1a;
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+        transform: scale(1.05);
+    }
+
+    #error-message {
+        color: #b33939;
+        font-size: small;
+        font-weight: bold;
+        margin-bottom: 5px;
+        min-height: 20px;
+    }
+
+    @keyframes shake {
+        0% { transform: translate(1px, 1px) rotate(0deg); }
+        10% { transform: translate(-1px, -2px) rotate(-1deg); }
+        20% { transform: translate(-3px, 0px) rotate(1deg); }
+        30% { transform: translate(3px, 2px) rotate(0deg); }
+        40% { transform: translate(1px, -1px) rotate(1deg); }
+        50% { transform: translate(-1px, 2px) rotate(-1deg); }
+        60% { transform: translate(-3px, 1px) rotate(0deg); }
+        70% { transform: translate(3px, 1px) rotate(-1deg); }
+        80% { transform: translate(-1px, -1px) rotate(1deg); }
+        90% { transform: translate(1px, 2px) rotate(0deg); }
+        100% { transform: translate(1px, -2px) rotate(-1deg); }
+    }
+
+    .shake-it {
+        animation: shake 0.5s;
+        animation-iteration-count: 1;
+    }
+
+    @keyframes heartbeat {
+        0% { transform: scale(1); }
+        15% { transform: scale(1.12); }
+        30% { transform: scale(1); }
+        45% { transform: scale(1.08); }
+        60% { transform: scale(1); }
+        100% { transform: scale(1); }
+    }
+
+    .beating-heart {
+        width: 450px;
+        height: auto;
+        animation: heartbeat 1.2s infinite ease-in-out;
+        cursor: pointer;
+        position: relative;
+        z-index: 6;
+        pointer-events: auto;
+    }
+</style>
+<script>
+    let remainingAttempts = 3;
+    let isRecoveryMode = false;
+
+    function checkPassword() {
+        let userInput = document.getElementById("secretInput").value.trim().toLowerCase();
+        let popupBox = document.getElementById("popup-box");
+        let overlay = document.getElementById("overlay");
+        let errorDisplay = document.getElementById("error-message");
+
+        if (!isRecoveryMode) {
+            if (userInput === "senketsuakochan") {
+                unlockWebsite();
+            } else {
+                remainingAttempts--;
+                
+                popupBox.classList.remove("shake-it");
+                void popupBox.offsetWidth; 
+                popupBox.classList.add("shake-it");
+
+                if (remainingAttempts > 0) {
+                    errorDisplay.textContent = "Incorrect code! " + remainingAttempts + " tries left.";
+                    document.getElementById("secretInput").value = "";
+                } else {
+                    errorDisplay.textContent = "Access Locked. Use 'Forgot Password'.";
+                    document.getElementById("secretInput").disabled = true;
+                    document.querySelector("#popup-box button").disabled = true;
+                    document.getElementById("hint-button").disabled = true;
+                }
+            }
+        } else {
+            // Recovery mode checking
+            let cleanInput = userInput.replace(/[\/\-\.\s]/g, "");
+            let validInputs = ["august4th", "august4", "0804", "84", "4august", "4thaugust"];
+
+            if (validInputs.includes(cleanInput) || userInput.includes("august 4") || userInput.includes("august 4th")) {
+                unlockWebsite();
+            } else {
+                popupBox.classList.remove("shake-it");
+                void popupBox.offsetWidth; 
+                popupBox.classList.add("shake-it");
+                errorDisplay.textContent = "Incorrect birthday!";
+                document.getElementById("secretInput").value = "";
+            }
+        }
+    }
+
+    function unlockWebsite() {
+        let overlay = document.getElementById("overlay");
+        overlay.style.display = "none";
+        let mainContent = document.getElementById("main-content");
+        mainContent.style.display = "flex";
+        mainContent.style.pointerEvents = "auto";
+        setTimeout(() => {
+            mainContent.style.opacity = "1";
+        }, 50);
+    }
+
+    function showHint() {
+        let hintDisplay = document.getElementById("hint-display");
+        if (!isRecoveryMode) {
+            hintDisplay.textContent = "Hint: hiro";
+        } else {
+            hintDisplay.textContent = "Hint: Samara's birthday";
+        }
+    }
+
+    function triggerForgotPassword() {
+        isRecoveryMode = true;
+        let promptText = document.querySelector("#popup-box p");
+        let errorDisplay = document.getElementById("error-message");
+        let hintDisplay = document.getElementById("hint-display");
+        let forgotBtn = document.getElementById("forgot-button");
+        
+        promptText.textContent = "Enter Samara's birthday:";
+        errorDisplay.textContent = "";
+        hintDisplay.textContent = "";
+        document.getElementById("secretInput").value = "";
+        document.getElementById("secretInput").disabled = false;
+        document.querySelector("#popup-box button").disabled = false;
+        document.getElementById("hint-button").disabled = false;
+        if (forgotBtn) {
+            forgotBtn.style.display = "none";
+        }
+    }
+
+    function goToThirdPage() {
+        let mainContent = document.getElementById("main-content");
+        let thirdPage = document.getElementById("third-page");
+        
+        mainContent.style.opacity = "0";
+        setTimeout(() => {
+            mainContent.style.display = "none";
+            thirdPage.style.display = "flex";
+            thirdPage.style.pointerEvents = "auto";
+            setTimeout(() => {
+                thirdPage.style.opacity = "1";
+            }, 50);
+        }, 1500);
+    }
+
+    function goToFourthPage() {
+        let startDate = new Date(new Date().getFullYear(), 3, 11);
+        let today = new Date();
+        
+        if (today < startDate) {
+            startDate.setFullYear(startDate.getFullYear() - 1);
+        }
+        
+        let diffTime = Math.abs(today - startDate);
+        let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        
+        document.getElementById("day-count").textContent = diffDays;
+
+        let thirdPage = document.getElementById("third-page");
+        let fourthPage = document.getElementById("fourth-page");
+
+        thirdPage.style.opacity = "0";
+        setTimeout(() => {
+            thirdPage.style.display = "none";
+            fourthPage.style.display = "flex";
+            fourthPage.style.pointerEvents = "auto";
+            setTimeout(() => {
+                fourthPage.style.opacity = "1";
+            }, 50);
+        }, 1500);
+    }
+
+    function goToFifthPage() {
+        let thirdPage = document.getElementById("third-page");
+        let fifthPage = document.getElementById("fifth-page");
+
+        thirdPage.style.opacity = "0";
+        setTimeout(() => {
+            thirdPage.style.display = "none";
+            fifthPage.style.display = "flex";
+            fifthPage.style.pointerEvents = "auto";
+            setTimeout(() => {
+                fifthPage.style.opacity = "1";
+            }, 50);
+        }, 1500);
+    }
+
+    function goToSixthPage() {
+        let thirdPage = document.getElementById("third-page");
+        let sixthPage = document.getElementById("sixth-page");
+
+        thirdPage.style.opacity = "0";
+        setTimeout(() => {
+            thirdPage.style.display = "none";
+            sixthPage.style.display = "flex";
+            sixthPage.style.pointerEvents = "auto";
+            setTimeout(() => {
+                sixthPage.style.opacity = "1";
+            }, 50);
+        }, 1500);
+    }
+
+    function goToSeventhPage() {
+        let sixthPage = document.getElementById("sixth-page");
+        let seventhPage = document.getElementById("seventh-page");
+
+        sixthPage.style.opacity = "0";
+        setTimeout(() => {
+            sixthPage.style.display = "none";
+            seventhPage.style.display = "flex";
+            seventhPage.style.pointerEvents = "auto";
+            setTimeout(() => {
+                seventhPage.style.opacity = "1";
+            }, 50);
+        }, 1500);
+    }
+
+    function goBackToThird(currentPageId) {
+        let currentPage = document.getElementById(currentPageId);
+        let thirdPage = document.getElementById("third-page");
+
+        currentPage.style.opacity = "0";
+        setTimeout(() => {
+            currentPage.style.display = "none";
+            thirdPage.style.display = "flex";
+            thirdPage.style.pointerEvents = "auto";
+            setTimeout(() => {
+                thirdPage.style.opacity = "1";
+            }, 50);
+        }, 1500);
+    }
+
+    function goBackToSixth() {
+        let seventhPage = document.getElementById("seventh-page");
+        let sixthPage = document.getElementById("sixth-page");
+
+        seventhPage.style.opacity = "0";
+        setTimeout(() => {
+            seventhPage.style.display = "none";
+            sixthPage.style.display = "flex";
+            sixthPage.style.pointerEvents = "auto";
+            setTimeout(() => {
+                sixthPage.style.opacity = "1";
+            }, 50);
+        }, 1500);
+    }
+</script>
+</head>
+<body>
+
+    <div id="overlay">
+        <div id="popup-box">
+            <p>Please enter the secret verification code:</p>
+            <div id="error-message"></div>
+            <div id="hint-display"></div>
+            <input type="password" id="secretInput" placeholder="Password"><br>
+            <button onclick="checkPassword()">Submit</button>
+            <div class="button-row">
+                <button id="hint-button" onclick="showHint()">Hint</button>
+                <button id="forgot-button" onclick="triggerForgotPassword()">Forgot Password</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <img src="https://static.wixstatic.com/media/f96000_740e8302494443ef879c3dc0a9ff1e6f~mv2.png/v1/fill/w_568,h_568,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/f96000_740e8302494443ef879c3dc0a9ff1e6f~mv2.png" alt="Beating Heart" class="beating-heart" onclick="goToThirdPage()">
+    </div>
+
+    <div id="third-page">
+        <div class="gold-frame">
+            <div class="gold-button-box" onclick="goToFourthPage()">The Past</div>
+            <div class="gold-button-box" onclick="goToFifthPage()">The Present</div>
+            <div class="gold-button-box" onclick="goToSixthPage()">The Future</div>
+        </div>
+    </div>
+
+    <div id="fourth-page">
+        <div class="text-container">
+            <p>Wow... I can't believe it's been <span id="day-count">104</span> days since we met in that silly comment section on the 11th of April. Isn't that crazy? Forgive me, I can't express this without bringing myself to tears, but I'm genuinely so happy we met... like I don't know how I'd be if we didn't! And you might be thinking, "Wow Samara, this is literally the cornier thing I've ever read in my life 🤦‍♀️, cornier than that pick-me moid!!" which honestly I get it, writing this made me tweak out a couple of times, but it's true! I'm so happy. Ecstatic, if you will.</p>
+            <p>And sometimes we have our ups and downs. Like when you blocked me twice and I thought you died, so I bunked lessons just to cry in the bathrooms? Yeah, pretty pathetic of me, I know. And hey, at least you didn't even have to worry about the "typing..." bubble for a while! Sorry, sorry, that was my attempt at some silly pick-me joke, I sincerely apologize!</p>
+            <p>But on that note, I know I send you a lot, and I mean A LOT, of videos that are like "when someone mentions my online best friend so I immediately think of you!" or like "thank you for being there for me when no one else was!" or just something like those with some random video of spring in the background, I do mean them. I don't just send them cause I think, "Hah yeah, lemme just make this girl develop an attachment to me and then go talk to my 50 other online friends." Because you're the only online friend I have, wallahi. I'm pretty sure my friends at school are so sick of me at this point, cause every single day is just me saying, "Oh, Sasha likes Lolita fashion, isn't she amazing?" I don't actually act like that, but you know what I mean, right?</p>
+            <p>And even if it doesn't sound like it, I LOVE listening to your life, your joys, your sadness, your family (with much hatred), and everything in between. And to be fair, I'm not the best responder because people are so different and I'm scared the wrong words will hurt them. And no, this isn't me pitying you or anyone, I know you can handle yourself. Let's change to a happier topic: you're literally the coolest person I've met. You like most things I like and so much more, and your room decor? To die for, literally.</p>
+            <p>Ugh, this is giving me flashbacks to when you first added me. It was around half past twelve and I was pretending to study just so I could text you, and I remember you sending pictures of your Kuroshitsuji stuff in your room 🥹.</p>
+            <p>I can't think of anything else to say right now. I have the memory of a goldfish, but I just want you to always remember that I love you so much.</p>
+        </div>
+        <div class="btn-container">
+            <button class="nav-btn" onclick="goBackToThird('fourth-page')">Back</button>
+        </div>
+    </div>
+
+    <div id="fifth-page">
+        <div class="text-container">
+            <p>Welcome to our current timeline, where your birthday is eight days away! Well... probably less by the time you read this, but oh well. Before anything, I want to say I am so, so, so sorry I haven't been able to get you a proper gift. My mum says I don't have money to spend, and I feel bad. She's buying stuff for my birthday, for my friend's birthday, we share a birthday, and now yours. She was genuinely tweaking out the day I told her. But yeah... Happy early birthday!</p>
+            <p>So... what's happening in the present again? Oh yes! That zesty guy who considers me his homegirl, and I can't tell if he's for the bros or wants me as his ho. Haha, very funny Samara, you've used that joke fifty times already 😔. I genuinely love telling you what he says because holy shit, your reactions crack me up.</p>
+            <p>Uhm, so basically, I don't know if you going to college is in the present, because like, technically it's not happening yet, but it's not even a month away? But whatever, I want you to have the happiest, most scrumptious time. Make the best memories, amazing new friends, focus on your studies, and make me proud 🥹.</p>
+            <p>Here I go again saying random corny bullshit, but in all seriousness, do those things. I know your family life isn't the best, and honestly, fuck them, bro. I've never witnessed such fucked-up people. Don't let them think they've won. People like that don't deserve to get any happiness. If your existence makes them suffer, good, keep living to show them that they won't win whatever game they're playing.</p>
+            <p>They're gonna throw away your PC? I'll buy you a new one and ship it over. Took your phone? No worries, I have many to send you. If you fall down rock bottom, they get their satisfaction, but you don't want that. Like I said, people like that don't deserve anything. So yeah, if you being alive makes them mad, good. They don't deserve any positive emotions.</p>
+            <p>Yeah, I've sent you this before, yeah, I'll send it to you a hundred times more if I need to. But you never stop being yourself and expressing your thoughts and feelings the way you want to. Never.</p>
+        </div>
+        <div class="btn-container">
+            <button class="nav-btn" onclick="goBackToThird('fifth-page')">Back</button>
+        </div>
+    </div>
+
+    <div id="sixth-page">
+        <div class="text-container">
+            <p>And lastly you've made it to the last button of my website. It's horrid ik, I haven't spent much time on it but cut me some slack...</p>
+            <p>Anyways, I don't know what events the future will bring, i dont know if we'll still be friends (althogh i hope we will), heck idek if i'll be alive! sorry sorry not the ime for jokes. But I hope if something does ever happen, doesnt have to be anything serious, can be just like....you're feeling a bit sad, you miss me, or something big like we dont talk anymore, i atleast hope you'll be able to find some comfort in these words.</p>
+            <p>And like ive mentioned in the previous pages, im not very good with words so i sincerely apologize if anything sound fake or make up or anythign like that because lets be honest, why would i spend my time making this while i could be reading the sloppiest skk fic or fantasaizing about my 44 year old teacher if i didnt absolutely adore you to the core.</p>
+            <p>SO lets talk about the future. again about collage, i hope you make the best group of friends, exciting memories and learn lots taht will help you become a dentist. or smth else if you end up changing your mind. i hope the war ends soon so you can go back to your house in russian, or stay in the netherlands if you want.</p>
+            <p>i hope one day when we're older and our parents ahve no more control over us, we can meet up somewhere, hang out for days until the sun goes down, have sleepovers, anything and everything you wish to do. i hope that when we get older we dont forget about each other, whether it be graduation, marriage, starting a family, retirement, or even death. ill never forget what you mean to me and i hope, that just maybe, you dont forget about me either.</p>
+            <p>i hope that you're able to escape from your toxic family, save your younger brother, if you still like him, run away someplace far, under the moonlight, have a stable job and live life the way you want to, not by anyone else's rules.</p>
+            <p>And i hope one day you will realise how fucking beautiful you are, be comfortable in your skin. i hope one day i can see your beautiful face, and i know im going to be blown away, and i hope ine day you will see yourself the way i see you.</p>
+            <p>i hope that one day, you find the perfect girlfriend who will love and cherish you the way i cherish you, i hope that youre her absolute world and shes yours too, that you two have no problems between you and there are no arguments and that you never fall apart or break up.</p>
+            <p>i hope that you become a dentist one day, and a damn good one that people will recommend you to others, saying your clinic is the best in the country, i hope that job is extremely high paying so that you can buy yourself a beautiful house, perhaps beside the beach, maybe in the city, or even in the forest, wherever you want and i hope that job is so high paying that you can afford ALL those houses and full each of them with whatever your heart desires.</p>
+            <p>i hope that if you want to get married, you have the best wedding ever, and if we're friends at that point, save me a seat at your venue, i would love to see you walk down the aisle in a white dress, or suit.</p>
+            <p>And i hope that when you retire, you have a stable pension, a stable place to be and old age doesnt make you frail, i hope you have strong healthy bones, no pains, so you can live out your last couple of days to the fullest.</p>
+            <p>And i hope, that when you you lay on your deathbed, youll be of dying age and not torn apart from this universe before your time has come. i hope that when you lie on your deathbed, youll be surrounded by friends and family who love and adore you, people who have been good to you and people who would hate to see you go. And if i live that long, i hope to be one of those people.</p>
+        </div>
+        <div class="btn-container">
+            <button class="nav-btn" onclick="goBackToThird('sixth-page')">Back</button>
+            <button class="nav-btn" onclick="goToSeventhPage()">Next</button>
+        </div>
+    </div>
+
+    <div id="seventh-page">
+        <div class="text-container">
+            <p>You have reached the very end of everything. Thank you for clicking through, for reading every single word, and for simply being you. I hope you carry these thoughts with you always, and you come back to these words if you ever need to find some comfort. There's so much...i want to say, but unfortunetly this website isn't enough to express those thoughts.</p>
+        </div>
+        <div class="btn-container">
+            <button class="nav-btn" onclick="goBackToSixth()">Back</button>
+        </div>
+    </div>
+
+</body>
+</html>
